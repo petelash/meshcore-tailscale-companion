@@ -1,11 +1,11 @@
 # MeshCore Tailscale Companion – upute
 
-Firmware za **Seeed XIAO ESP32-S3 + Wio-SX1262**. Companion se spaja na WiFi i
+Firmware za **Seeed XIAO ESP32-S3 + Wio-SX1262** i **Heltec WiFi LoRa 32 V4** (V4.2 / V4.3). Companion se spaja na WiFi i
 prijavljuje na tvoj Tailscale tailnet. MeshCore app na mobitelu se tada spaja na
 `100.x.x.x:5000` s bilo kojeg mjesta: kod kuće, na mobilnim podacima ili na tuđem WiFi-ju.
 
 > ## 👉 [**Web flasher: instalacija i nadogradnja jednim klikom**](https://petelash.github.io/meshcore-tailscale-companion/)
-> https://petelash.github.io/meshcore-tailscale-companion/ · Chrome ili Edge na računalu, XIAO spojen USB-om
+> https://petelash.github.io/meshcore-tailscale-companion/ · Chrome ili Edge na računalu, uređaj spojen USB-om
 
 > 📶 **Postavljanje nakon flashanja:** spoji se na WiFi **`MC-TS-XXXX`**, lozinka **`password`**,
 > pa otvori **http://192.168.4.1/** (XXXX = zadnja 4 znaka MAC adrese uređaja).
@@ -27,7 +27,9 @@ Sadržaj:
 ---
 
 ## 1. Što ti treba
-- XIAO ESP32-S3 + Wio-SX1262 kit s antenom (**nikad ne pali radio bez antene**)
+- uređaj s antenom (**nikad ne pali radio bez antene**):
+  - Seeed XIAO ESP32-S3 + Wio-SX1262 kit, ili
+  - Heltec WiFi LoRa 32 V4 (V4.2 ili V4.3; ne V3 ni V4 R8). Zaslon se ne koristi.
 - USB-C kabel s podatkovnim linijama
 - Tailscale račun, s Tailscale appom na mobitelu
 - WiFi mreža s pristupom internetu (2.4 GHz)
@@ -46,28 +48,33 @@ Sadržaj:
 > ## 👉 [**Otvori web flasher**](https://petelash.github.io/meshcore-tailscale-companion/)
 > https://petelash.github.io/meshcore-tailscale-companion/ · Chrome ili Edge na računalu
 
-1. Spoji XIAO USB kabelom.
+1. Gore na stranici **odaberi uređaj** (XIAO ili Heltec V4) i spoji ga USB kabelom.
 2. **Prva instalacija:** klikni **Instaliraj**, odaberi port, potvrdi brisanje i pričekaj kraj.
    **Nadogradnja preko USB-a:** klikni **Nadogradi (zadrži postavke)**. Postavke, Tailscale
    (ista 100.x adresa), kontakti i identitet ostaju.
-3. Pritisni **RESET** na uređaju.
+3. Pritisni **RESET** na uređaju (na Heltecu **RST**).
 
-Adrese se postave same, pa ništa ne trebaš upisivati. Ako se port ne pojavi: drži **BOOT**,
-kratko pritisni **RESET**, pusti BOOT i pokušaj ponovno.
+Adrese se postave same, pa ništa ne trebaš upisivati. Ako se port ne pojavi: drži **BOOT**
+(na Heltecu **USER/PRG**), kratko pritisni **RESET** (**RST**), pusti BOOT i pokušaj ponovno.
+
+Firmware za jedan uređaj ne radi na drugom: datoteke imaju oznaku ploče u nazivu
+(`_XiaoS3WIO_` ili `_HeltecV4_`).
 
 ### Ručno (rezerva)
 Prvi put flashaj **merged** datoteku (bootloader, particije i aplikacija zajedno) od adrese `0x0`.
 
 **esptool-js (Chrome/Edge):**
 1. Otvori https://espressif.github.io/esptool-js/
-2. Spoji XIAO preko USB-a. Ako se ne pojavi port: drži **BOOT**, pritisni **RESET**, pusti BOOT.
+2. Spoji uređaj preko USB-a. Ako se ne pojavi port: drži **BOOT** (Heltec: **USER/PRG**), pritisni **RESET** (**RST**), pusti BOOT.
 3. Baudrate 921600 → **Connect** → odaberi port.
-4. Flash Address `0x0`, datoteka `MeshCore-Tailscale-Companion_<verzija>_XiaoS3WIO_merged.bin` → **Program**.
+4. Flash Address `0x0`, datoteka `MeshCore-Tailscale-Companion_<verzija>_<ploča>_merged.bin` (`XiaoS3WIO` ili `HeltecV4`) → **Program**.
 5. Kad završi, pritisni RESET.
 
 **Preko esptoola:**
 ```bash
 esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 MeshCore-Tailscale-Companion_v1.18-tsc.0.4_XiaoS3WIO_merged.bin
+# Heltec V4:
+esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 MeshCore-Tailscale-Companion_v1.18-tsc.0.4_HeltecV4_merged.bin
 ```
 
 > Particijska tablica nije ista kao kod standardnog MeshCore companiona ni MeshCore
@@ -85,8 +92,9 @@ Kad nema WiFi postavki, uređaj sam pali pristupnu točku:
 | Adresa | http://192.168.4.1/ (većina mobitela je otvori sama) |
 
 Portal se pali i:
-- ako **držiš USER tipku** na Wio pločici **5 sekundi** dok uređaj radi (pristupna točka se sama
-  gasi nakon 10 minuta ako se nitko ne spoji), ili je držiš dok ukopčavaš napajanje,
+- ako **držiš USER tipku** (na Wio pločici; na Heltecu **USER/PRG**) **5 sekundi** dok uređaj radi
+  (pristupna točka se sama gasi nakon 10 minuta ako se nitko ne spoji). Na XIAO-u radi i ako je
+  držiš dok ukopčavaš napajanje; na Heltecu tako ulaziš u način za flashanje,
 - ako se uređaj **3 minute** ne može spojiti na WiFi (npr. promijenila se lozinka).
   Uređaj i dalje pokušava spojiti WiFi, a portal se gasi kad WiFi proradi.
 

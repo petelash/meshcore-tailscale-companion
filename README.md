@@ -15,7 +15,8 @@
 > 📶 **Postavljanje nakon flashanja:** spoji se na WiFi **`MC-TS-XXXX`**, lozinka **`password`**,
 > pa otvori **http://192.168.4.1/** (XXXX = zadnja 4 znaka MAC adrese uređaja).
 
-Firmware za MeshCore companion čvor **Seeed XIAO ESP32-S3 + Wio-SX1262** s ugrađenim
+Firmware za MeshCore companion čvor **Seeed XIAO ESP32-S3 + Wio-SX1262** ili
+**Heltec WiFi LoRa 32 V4** (V4.2 / V4.3, bez zaslona) s ugrađenim
 **Tailscale VPN-om**. Čvor se sam spoji na WiFi, prijavi na tvoj tailnet i dobije
 100.x.x.x adresu. MeshCore aplikacija ga tada vidi s bilo kojeg mjesta (mobilni podaci,
 tuđi WiFi), bez Raspberry Pi-ja, subnet routera, otvaranja portova i javne IP adrese.
@@ -38,7 +39,7 @@ koristiš odakle god. Firmware radi i sa službenim MeshCore appom (TCP na
 - MeshCore companion (osnova v1.18.0) preko WiFi/TCP-a, port 5000
 - Tailscale u samom čvoru: direktna veza ili DERP relej, automatsko ponovno spajanje
 - Web sučelje (HR/EN):
-  - na pristupnoj točki `MC-TS-XXXX` pri prvom pokretanju, kad držiš USER tipku 5 s ili nakon
+  - na pristupnoj točki `MC-TS-XXXX` pri prvom pokretanju, kad držiš USER tipku 5 s (Heltec: USER/PRG) ili nakon
     3 minute bez WiFi-ja
   - na Tailscale i lokalnoj adresi, uz admin lozinku
 - Postavke: WiFi, Tailscale, naziv, lokacija, radio preseti, path hash, RX gain,
@@ -53,21 +54,25 @@ koristiš odakle god. Firmware radi i sa službenim MeshCore appom (TCP na
 ## 👉 Web flasher
 ### [**petelash.github.io/meshcore-tailscale-companion**](https://petelash.github.io/meshcore-tailscale-companion/)
 
-Chrome ili Edge na računalu, XIAO spojen USB-om:
+Chrome ili Edge na računalu, uređaj spojen USB-om. Na stranici prvo **odaberi uređaj** (XIAO ili Heltec V4):
 - **Instaliraj**: prva instalacija (briše uređaj)
 - **Nadogradi (zadrži postavke)**: nova verzija preko USB-a, postavke i Tailscale ostaju
 
 Adrese se postave same. Nadogradnja je moguća i bez USB-a, iz web sučelja uređaja (Firmware → Provjeri nadogradnju).
 
 ## Preuzimanje
-**⬇️ [Preuzmi flash datoteku (.bin)](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.18-tsc.0.4_XiaoS3WIO_merged.bin)**: prvo flashanje, adresa `0x0`.
+**⬇️ Flash datoteka (.bin)** za prvo flashanje, adresa `0x0`:
+- XIAO ESP32-S3 + Wio-SX1262: **[preuzmi](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.18-tsc.0.4_XiaoS3WIO_merged.bin)**
+- Heltec WiFi LoRa 32 V4: **[preuzmi](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.18-tsc.0.4_HeltecV4_merged.bin)**
+
+Firmware za jedan uređaj ne radi na drugom.
 
 Flashanje (Chrome ili Edge na računalu):
 1. Otvori https://espressif.github.io/esptool-js/
-2. Spoji XIAO USB kabelom. Ako se port ne pojavi: drži **BOOT**, kratko pritisni **RESET**, pusti BOOT.
+2. Spoji uređaj USB kabelom. Ako se port ne pojavi: drži **BOOT** (Heltec: **USER/PRG**), kratko pritisni **RESET** (**RST**), pusti BOOT.
 3. **Connect** i odaberi port.
 4. U polje *Flash Address* upiši **`0x0`** i odaberi preuzetu `.bin` datoteku.
-5. **Program**, pričekaj kraj, pa pritisni **RESET**.
+5. **Program**, pričekaj kraj, pa pritisni **RESET** (**RST**).
 6. Na mobitelu se pojavi WiFi **MC-TS-XXXX** (lozinka `password`). Spoji se i otvori http://192.168.4.1/
 
 Datoteku obavezno preuzmi preko gornjeg linka. Ne koristi "Source code (zip)" ni link na GitHub
@@ -98,7 +103,8 @@ i Tailscale pripadaju svojim vlasnicima. Komponente otvorenog koda i njihove lic
 ---
 
 ## English
-Firmware for the MeshCore companion node **Seeed XIAO ESP32-S3 + Wio-SX1262** with
+Firmware for the MeshCore companion node **Seeed XIAO ESP32-S3 + Wio-SX1262** or
+**Heltec WiFi LoRa 32 V4** (V4.2 / V4.3, display unused) with
 **Tailscale VPN built in**. The node joins WiFi and your tailnet by itself, so the MeshCore
 app reaches it from anywhere (`100.x.x.x:5000`), with no subnet router, port forwarding
 or public IP.
@@ -110,13 +116,13 @@ Features: bilingual setup portal (access point `MC-TS-XXXX`, password `password`
 tailnet/LAN with an admin password), serial CLI, signed over-the-air updates from this
 repository with automatic rollback.
 
-**Web flasher (install / update over USB): https://petelash.github.io/meshcore-tailscale-companion/** (Chrome or Edge on a computer).
+**Web flasher (install / update over USB): https://petelash.github.io/meshcore-tailscale-companion/** (Chrome or Edge on a computer). Choose your device (XIAO or Heltec V4) at the top of the page.
 
 📘 **Beginner's guide (PDF):** [English](docs/MeshCore-Tailscale-Companion_MeshOne-Go_guide_EN.pdf) · [Hrvatski](docs/MeshCore-Tailscale-Companion_MeshOne-Go_upute_HR.pdf): connecting the node to the MeshOne Go app step by step, creating the Tailscale key and disabling key expiry.
 
 📶 **Setup after flashing:** join the WiFi **`MC-TS-XXXX`**, password **`password`**, then open **http://192.168.4.1/**.
 
-Download from **[Releases](../../releases)**: `…_merged.bin` for the first flash at `0x0`,
+Download from **[Releases](../../releases)**: `…_merged.bin` for the first flash at `0x0` (`_XiaoS3WIO_` or `_HeltecV4_`, firmware for one board does not run on the other),
 `…_ota.bin` for web upload. Full guide (Croatian): [docs/UPUTE.md](docs/UPUTE.md).
 
 This repository holds only the **releases** and documentation. The source code is not public.

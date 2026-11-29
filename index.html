@@ -30,6 +30,8 @@ a{color:var(--acc)}code{background:var(--bg);padding:1px 5px;border-radius:4px}
 .card.pdf{border-color:var(--acc);background:#13303a;font-size:1.05em}.card.pdf a{font-weight:700}
 .card.pw{border-color:#6b4d12;background:#2b2210}
 .pwline{font-size:1.1em;margin:0 0 10px}.pwline .big{font-size:1.25em;color:#fff;background:var(--bg);padding:2px 8px;border-radius:6px;font-family:monospace}
+.devsel{display:flex;gap:8px;margin:0 0 12px}.devsel button{flex:1;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 8px;font:inherit;font-size:.92em;cursor:pointer;line-height:1.3}
+.devsel button b{display:block;font-size:1.05em}.devsel button.on{border-color:var(--acc);background:#123a33;box-shadow:0 0 0 1px var(--acc) inset}
 .devname{font-size:1.2em;font-weight:700;margin:0 0 6px;color:#fff}
 p.credit{color:var(--muted);font-size:.78em;text-align:center;margin:4px 0 20px}
 </style></head><body>
@@ -39,7 +41,11 @@ p.credit{color:var(--muted);font-size:.78em;text-align:center;margin:4px 0 20px}
 
 <div class="card dev">
 <h2 data-i="d_t"></h2>
-<p class="devname">Seeed Studio XIAO ESP32-S3 + Wio-SX1262</p>
+<div class="devsel" role="radiogroup">
+<button type="button" id="dv-xiao" onclick="setDev('xiao')"><b>XIAO ESP32-S3</b>+ Wio-SX1262</button>
+<button type="button" id="dv-heltec-v4" onclick="setDev('heltec-v4')"><b>Heltec V4</b>WiFi LoRa 32 V4</button>
+</div>
+<p class="devname" id="devname"></p>
 <p class="muted" data-h="d_1"></p>
 <p class="warn" data-h="d_2"></p>
 </div>
@@ -56,7 +62,7 @@ p.credit{color:var(--muted);font-size:.78em;text-align:center;margin:4px 0 20px}
 <li data-h="i_5"></li>
 </ol>
 <p style="margin-top:16px">
-<esp-web-install-button manifest="manifest.json">
+<esp-web-install-button id="inst" manifest="manifest.json">
   <button slot="activate" class="btn main" data-i="i_btn"></button>
   <span slot="unsupported" class="warn" data-i="unsup"></span>
   <span slot="not-allowed" class="warn" data-i="https"></span>
@@ -70,7 +76,7 @@ p.credit{color:var(--muted);font-size:.78em;text-align:center;margin:4px 0 20px}
 <p data-h="u_1"></p>
 <p class="muted" data-h="u_2"></p>
 <p style="margin-top:14px">
-<esp-web-install-button manifest="manifest-update.json">
+<esp-web-install-button id="upd" manifest="manifest-update.json">
   <button slot="activate" class="btn sec" data-i="u_btn"></button>
   <span slot="unsupported" class="warn" data-i="unsup"></span>
   <span slot="not-allowed" class="warn" data-i="https"></span>
@@ -89,13 +95,17 @@ p.credit{color:var(--muted);font-size:.78em;text-align:center;margin:4px 0 20px}
 </main>
 <script>
 var REPO='https://github.com/petelash/meshcore-tailscale-companion';
-var T={hr:{sub:"Flasher · v1.18-tsc.0.4 · XIAO ESP32-S3 + Wio-SX1262",
-d_t:"Uređaj",pdf:"📘 <b>Upute za početnike (PDF):</b> <a href=\"docs/MeshCore-Tailscale-Companion_MeshOne-Go_upute_HR.pdf\">preuzmi upute</a> · <a href=\"docs/MeshCore-Tailscale-Companion_MeshOne-Go_guide_EN.pdf\">English</a><br><span class=\"muted\">Spajanje nodea s aplikacijom MeshOne Go, Tailscale ključ, key expiry.</span>",
-d_1:"Seeed Studio <b>XIAO ESP32S3 &amp; Wio-SX1262 Kit</b> (XIAO ESP32-S3 s 8 MB flasha i 8 MB PSRAM-a, s Wio-SX1262 LoRa pločicom).",
-d_2:"⚠️ Samo za ovaj uređaj. Ne flashaj na druge ploče (Heltec, LilyGO T-Beam/T-Deck, RAK, obični XIAO ESP32-S3 bez Wio-SX1262, XIAO nRF52840 …): neće raditi.",
+var T={hr:{sub:"Flasher · v1.18-tsc.0.4",
+d_t:"Odaberi uređaj",pdf:"📘 <b>Upute za početnike (PDF):</b> <a href=\"docs/MeshCore-Tailscale-Companion_MeshOne-Go_upute_HR.pdf\">preuzmi upute</a> · <a href=\"docs/MeshCore-Tailscale-Companion_MeshOne-Go_guide_EN.pdf\">English</a><br><span class=\"muted\">Spajanje nodea s aplikacijom MeshOne Go, Tailscale ključ, key expiry.</span>",
+d_1_xiao:"Seeed Studio <b>XIAO ESP32S3 &amp; Wio-SX1262 Kit</b> (XIAO ESP32-S3 s 8 MB flasha i 8 MB PSRAM-a, s Wio-SX1262 LoRa pločicom).",
+d_2_xiao:"⚠️ Samo za ovaj uređaj. Ne flashaj na druge ploče (Heltec, LilyGO T-Beam/T-Deck, RAK, obični XIAO ESP32-S3 bez Wio-SX1262, XIAO nRF52840 …): neće raditi.",
 i_t:"Prva instalacija",
 i_1:"Otvori ovu stranicu u <b>Chromeu ili Edgeu</b> na računalu.",
-i_2:"Spoji XIAO USB kabelom (s podatkovnim linijama).",
+i_2:"Spoji uređaj USB-C kabelom (s podatkovnim linijama).",
+d_1_heltec_v4:"Heltec <b>WiFi LoRa 32 V4</b> (V4.2 ili V4.3: ESP32-S3, 16 MB flash, 2 MB PSRAM, SX1262 s pojačalom). Ugrađeni zaslon se ne koristi. Tipka <b>USER (PRG)</b> držana 5 sekundi pokreće postavljanje.",
+d_2_heltec_v4:"⚠️ Samo za Heltec WiFi LoRa 32 V4 (V4.2 / V4.3). Ne flashaj na Heltec V3, V4 R8, Wireless Stick, T114, XIAO ni druge ploče: neće raditi.",
+i_3_heltec_v4:"Klikni <b>Instaliraj</b> i odaberi port uređaja.<br><span class=\"muted\">Ako se port ne pojavi: drži <b>USER (PRG)</b>, kratko pritisni <b>RST</b>, pusti USER, pa pokušaj ponovno.</span>",
+i_5_heltec_v4:"Pritisni <b>RST</b> na uređaju.",
 i_3:"Klikni <b>Instaliraj</b> i odaberi port uređaja.<br><span class=\"muted\">Ako se port ne pojavi: drži <b>BOOT</b>, kratko pritisni <b>RESET</b>, pusti BOOT, pa pokušaj ponovno.</span>",
 i_4:"Potvrdi brisanje uređaja i pričekaj kraj (oko 1 minute).",
 i_5:"Pritisni <b>RESET</b> na uređaju.",
@@ -112,13 +122,17 @@ links:"📘 <b><a href=\"docs/MeshCore-Tailscale-Companion_MeshOne-Go_upute_HR.p
 unsup:"Ovaj preglednik ne podržava flashanje preko USB-a. Koristi Chrome ili Edge na računalu.",
 https:"Stranica mora biti otvorena preko HTTPS-a.",
 credit:"© 2026 Marinko Vrbanić · MIT licenca · Neslužbeni projekt, nije povezan s MeshCore projektom ni s Tailscale Inc."},
-en:{sub:"Flasher · v1.18-tsc.0.4 · XIAO ESP32-S3 + Wio-SX1262",
-d_t:"Device",pdf:"📘 <b>Beginner's guide (PDF):</b> <a href=\"docs/MeshCore-Tailscale-Companion_MeshOne-Go_guide_EN.pdf\">download the guide</a> · <a href=\"docs/MeshCore-Tailscale-Companion_MeshOne-Go_upute_HR.pdf\">Hrvatski</a><br><span class=\"muted\">Connecting the node to the MeshOne Go app, Tailscale key, key expiry.</span>",
-d_1:"Seeed Studio <b>XIAO ESP32S3 &amp; Wio-SX1262 Kit</b> (XIAO ESP32-S3 with 8 MB flash and 8 MB PSRAM, with the Wio-SX1262 LoRa board).",
-d_2:"⚠️ For this device only. Do not flash it to other boards (Heltec, LilyGO T-Beam/T-Deck, RAK, a plain XIAO ESP32-S3 without the Wio-SX1262, XIAO nRF52840 …): it will not work.",
+en:{sub:"Flasher · v1.18-tsc.0.4",
+d_t:"Choose your device",pdf:"📘 <b>Beginner's guide (PDF):</b> <a href=\"docs/MeshCore-Tailscale-Companion_MeshOne-Go_guide_EN.pdf\">download the guide</a> · <a href=\"docs/MeshCore-Tailscale-Companion_MeshOne-Go_upute_HR.pdf\">Hrvatski</a><br><span class=\"muted\">Connecting the node to the MeshOne Go app, Tailscale key, key expiry.</span>",
+d_1_xiao:"Seeed Studio <b>XIAO ESP32S3 &amp; Wio-SX1262 Kit</b> (XIAO ESP32-S3 with 8 MB flash and 8 MB PSRAM, with the Wio-SX1262 LoRa board).",
+d_2_xiao:"⚠️ For this device only. Do not flash it to other boards (Heltec, LilyGO T-Beam/T-Deck, RAK, a plain XIAO ESP32-S3 without the Wio-SX1262, XIAO nRF52840 …): it will not work.",
 i_t:"First installation",
 i_1:"Open this page in <b>Chrome or Edge</b> on a computer.",
-i_2:"Connect the XIAO with a USB cable (one with data lines).",
+i_2:"Connect the device with a USB-C cable (one with data lines).",
+d_1_heltec_v4:"Heltec <b>WiFi LoRa 32 V4</b> (V4.2 or V4.3: ESP32-S3, 16 MB flash, 2 MB PSRAM, SX1262 with power amplifier). The built-in display is not used. Holding the <b>USER (PRG)</b> button for 5 seconds starts setup.",
+d_2_heltec_v4:"⚠️ For the Heltec WiFi LoRa 32 V4 (V4.2 / V4.3) only. Do not flash it to a Heltec V3, V4 R8, Wireless Stick, T114, XIAO or other boards: it will not work.",
+i_3_heltec_v4:"Click <b>Install</b> and choose the device's port.<br><span class=\"muted\">If no port shows up: hold <b>USER (PRG)</b>, briefly press <b>RST</b>, release USER and try again.</span>",
+i_5_heltec_v4:"Press <b>RST</b> on the device.",
 i_3:"Click <b>Install</b> and choose the device's port.<br><span class=\"muted\">If no port shows up: hold <b>BOOT</b>, briefly press <b>RESET</b>, release BOOT and try again.</span>",
 i_4:"Confirm erasing the device and wait until it finishes (about 1 minute).",
 i_5:"Press <b>RESET</b> on the device.",
@@ -135,16 +149,32 @@ links:"📘 <b><a href=\"docs/MeshCore-Tailscale-Companion_MeshOne-Go_guide_EN.p
 unsup:"This browser can't flash over USB. Use Chrome or Edge on a computer.",
 https:"The page must be opened over HTTPS.",
 credit:"© 2026 Marinko Vrbanić · MIT licence · Unofficial project, not affiliated with MeshCore or Tailscale Inc."}};
+var DEVS={xiao:{name:"Seeed Studio XIAO ESP32-S3 + Wio-SX1262",inst:"manifest.json",upd:"manifest-update.json"},
+ "heltec-v4":{name:"Heltec WiFi LoRa 32 V4 (V4.2 / V4.3)",inst:"manifest-heltec-v4.json",upd:"manifest-heltec-v4-update.json"}};
+var DEV='xiao',LANG='hr';
+function tx(k){var d=T[LANG][k+'_'+DEV.replace('-','_')];return d!==undefined?d:T[LANG][k];}
+function setDev(d){
+  if(!DEVS[d])d='xiao';DEV=d;
+  for(var k in DEVS)document.getElementById('dv-'+k).className=k==d?'on':'';
+  document.getElementById('devname').textContent=DEVS[d].name;
+  document.getElementById('inst').setAttribute('manifest',DEVS[d].inst);
+  document.getElementById('upd').setAttribute('manifest',DEVS[d].upd);
+  try{localStorage.setItem('mcdev',d)}catch(x){}
+  if(location.hash.slice(1)!=d)history.replaceState(null,'','#'+d);
+  setLang(LANG);
+}
 function setLang(l){
-  document.documentElement.lang=l;
+  LANG=l;document.documentElement.lang=l;
   document.getElementById('b-en').className=l=='en'?'on':'';
   document.getElementById('b-hr').className=l=='hr'?'on':'';
-  var e=document.querySelectorAll('[data-i]');for(var i=0;i<e.length;i++)e[i].textContent=T[l][e[i].getAttribute('data-i')];
-  e=document.querySelectorAll('[data-h]');for(i=0;i<e.length;i++)e[i].innerHTML=T[l][e[i].getAttribute('data-h')];
+  var e=document.querySelectorAll('[data-i]');for(var i=0;i<e.length;i++)e[i].textContent=tx(e[i].getAttribute('data-i'));
+  e=document.querySelectorAll('[data-h]');for(i=0;i<e.length;i++)e[i].innerHTML=tx(e[i].getAttribute('data-h'));
   try{localStorage.setItem('mcl',l)}catch(x){}
 }
 var s=null;try{s=localStorage.getItem('mcl')}catch(x){}
 if(!s)s=((navigator.language||'en').toLowerCase().indexOf('hr')==0)?'hr':'en';
-setLang(s);
+LANG=s;
+var dv=location.hash.slice(1);if(!DEVS[dv]){dv=null;try{dv=localStorage.getItem('mcdev')}catch(x){}}
+setDev(dv||'xiao');
 </script>
 </body></html>

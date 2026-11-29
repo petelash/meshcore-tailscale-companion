@@ -1,6 +1,7 @@
 # Changelog
 
 ## v1.18-tsc.0.4 (2026-11-17)
+- **Novo (29. 11. 2026): Heltec WiFi LoRa 32 V4** (V4.2 i V4.3, zaslon se ne koristi). Isti firmware kao za XIAO, s datotekama `_HeltecV4_`. U web flasheru prvo odaberi uređaj. Tipka za postavljanje na Heltecu je **USER/PRG** (drži 5 s dok radi).
 - WiFi točka za postavljanje upaljena tipkom (5 s) ili naredbom `portal` sama se **gasi nakon 10 minuta** ako nitko nije spojen na nju. Tako stranica za postavljanje, koja na toj mreži ne traži admin lozinku, ne ostaje otvorena. Dok nije postavljen WiFi, točka ostaje uključena.
 
 ## v1.18-tsc.0.3 (2026-11-17)
