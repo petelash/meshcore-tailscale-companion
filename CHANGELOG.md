@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.19-tsc.0.7 (2026-12-09)
+- **Ispravak veze preko Tailscalea:** kad mobitel (app) dobije novi Tailscale ključ, a zadrži istu Tailscale adresu (npr. nakon ponovne prijave u appu), node je zadržavao i stari ključ i odgovarao na njega. App se tada nije mogao spojiti (`context deadline exceeded`, u logu appa `Received packet with invalid mac1`) dok se node ne restarta. Node sada stari ključ odmah izbaci.
+- Web flasher: **Nadogradi (zadrži postavke)** više ne briše čip i uz program upisuje i bootloader i tablicu particija.
+
 ## v1.19-tsc.0.6 (2026-12-09)
 - **Ispravak (XIAO):** v1.19-tsc.0.5 se na XIAO-u nije pokretao kad nije spojen na računalo (punjač, power bank): čekao je USB serijsku vezu koja nikad ne dođe, pa nije bilo ni WiFi-ja ni Tailscalea. Sada se pokreće normalno i bez računala.
 - Heltec V4: bez promjena u odnosu na 0.5 (samo nova oznaka verzije).

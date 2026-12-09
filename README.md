@@ -62,8 +62,8 @@ Adrese se postave same. Nadogradnja je moguća i bez USB-a, iz web sučelja ure�
 
 ## Preuzimanje
 **⬇️ Flash datoteka (.bin)** za prvo flashanje, adresa `0x0`:
-- XIAO ESP32-S3 + Wio-SX1262: **[preuzmi](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.6_XiaoS3WIO_merged.bin)**
-- Heltec WiFi LoRa 32 V4: **[preuzmi](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.6_HeltecV4_merged.bin)**
+- XIAO ESP32-S3 + Wio-SX1262: **[preuzmi](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.7_XiaoS3WIO_merged.bin)**
+- Heltec WiFi LoRa 32 V4: **[preuzmi](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.7_HeltecV4_merged.bin)**
 
 Firmware za jedan uređaj ne radi na drugom.
 
