@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.19-tsc.0.6 (2026-12-09)
+- **Ispravak (XIAO):** v1.19-tsc.0.5 se na XIAO-u nije pokretao kad nije spojen na računalo (punjač, power bank): čekao je USB serijsku vezu koja nikad ne dođe, pa nije bilo ni WiFi-ja ni Tailscalea. Sada se pokreće normalno i bez računala.
+- Heltec V4: bez promjena u odnosu na 0.5 (samo nova oznaka verzije).
+
 ## v1.19-tsc.0.5 (2026-12-09)
 - **MeshCore companion 1.19.0** kao osnova (prije 1.18.0).
 - **Ispravak veze preko Tailscalea:** node sada primijeti kad mu veza prema Tailscale releju (DERP) tiho pukne (npr. kad router zaboravi vezu) i sam se ponovno spoji. Prije je app u tom slučaju javljao `context deadline exceeded` / `derp-N does not know about peer` i nije se mogao spojiti dok se node ne restarta. Ponovno spajanje na relej više ne odustaje nakon 3 pokušaja.

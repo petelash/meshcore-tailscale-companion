@@ -1,12 +1,12 @@
 {
   "name": "MeshCore Tailscale Companion",
-  "version": "v1.19-tsc.0.5",
+  "version": "v1.19-tsc.0.6",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
-        { "path": "firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.5_XiaoS3WIO_merged.bin", "offset": 0 }
+        { "path": "firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.6_XiaoS3WIO_merged.bin", "offset": 0 }
       ]
     }
   ]
