@@ -36,7 +36,7 @@ koristiš odakle god. Firmware radi i sa službenim MeshCore appom (TCP na
 `100.x.x.x:5000`, uz Tailscale app na mobitelu).
 
 ## Značajke
-- MeshCore companion (osnova v1.18.0) preko WiFi/TCP-a, port 5000
+- MeshCore companion (osnova v1.19.0) preko WiFi/TCP-a, port 5000
 - Tailscale u samom čvoru: direktna veza ili DERP relej, automatsko ponovno spajanje
 - Web sučelje (HR/EN):
   - na pristupnoj točki `MC-TS-XXXX` pri prvom pokretanju, kad držiš USER tipku 5 s (Heltec: USER/PRG) ili nakon
@@ -62,8 +62,8 @@ Adrese se postave same. Nadogradnja je moguća i bez USB-a, iz web sučelja ure�
 
 ## Preuzimanje
 **⬇️ Flash datoteka (.bin)** za prvo flashanje, adresa `0x0`:
-- XIAO ESP32-S3 + Wio-SX1262: **[preuzmi](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.18-tsc.0.4_XiaoS3WIO_merged.bin)**
-- Heltec WiFi LoRa 32 V4: **[preuzmi](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.18-tsc.0.4_HeltecV4_merged.bin)**
+- XIAO ESP32-S3 + Wio-SX1262: **[preuzmi](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.5_XiaoS3WIO_merged.bin)**
+- Heltec WiFi LoRa 32 V4: **[preuzmi](https://github.com/petelash/meshcore-tailscale-companion/raw/main/firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.5_HeltecV4_merged.bin)**
 
 Firmware za jedan uređaj ne radi na drugom.
 

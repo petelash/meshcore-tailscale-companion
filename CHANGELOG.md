@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.19-tsc.0.5 (2026-12-09)
+- **MeshCore companion 1.19.0** kao osnova (prije 1.18.0).
+- **Ispravak veze preko Tailscalea:** node sada primijeti kad mu veza prema Tailscale releju (DERP) tiho pukne (npr. kad router zaboravi vezu) i sam se ponovno spoji. Prije je app u tom slučaju javljao `context deadline exceeded` / `derp-N does not know about peer` i nije se mogao spojiti dok se node ne restarta. Ponovno spajanje na relej više ne odustaje nakon 3 pokušaja.
+- Relej (DERP) je sada **Frankfurt** umjesto Dallasa: brža veza kad ide preko releja.
+- Web sučelje prikazuje za koju je ploču firmware i upozori ako učitaš datoteku za drugi uređaj.
+- Ako se LoRa radio ne pokrene, node i dalje upali WiFi `MC-TS-XXXX`, a portal pokaže grešku (prije se uređaj tiho zaustavio).
+- Heltec V4: manja SPIFFS particija, brže prvo pokretanje.
+- Web flasher: gumb **Obriši flash**; "Instaliraj" uvijek prvo obriše uređaj.
+
 ## v1.18-tsc.0.4 (2026-11-17)
 - **Novo (29. 11. 2026): Heltec WiFi LoRa 32 V4** (V4.2 i V4.3, zaslon se ne koristi). Isti firmware kao za XIAO, s datotekama `_HeltecV4_`. U web flasheru prvo odaberi uređaj. Tipka za postavljanje na Heltecu je **USER/PRG** (drži 5 s dok radi).
 - WiFi točka za postavljanje upaljena tipkom (5 s) ili naredbom `portal` sama se **gasi nakon 10 minuta** ako nitko nije spojen na nju. Tako stranica za postavljanje, koja na toj mreži ne traži admin lozinku, ne ostaje otvorena. Dok nije postavljen WiFi, točka ostaje uključena.

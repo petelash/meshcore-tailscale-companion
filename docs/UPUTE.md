@@ -72,9 +72,9 @@ Prvi put flashaj **merged** datoteku (bootloader, particije i aplikacija zajedno
 
 **Preko esptoola:**
 ```bash
-esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 MeshCore-Tailscale-Companion_v1.18-tsc.0.4_XiaoS3WIO_merged.bin
+esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 MeshCore-Tailscale-Companion_v1.19-tsc.0.5_XiaoS3WIO_merged.bin
 # Heltec V4:
-esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 MeshCore-Tailscale-Companion_v1.18-tsc.0.4_HeltecV4_merged.bin
+esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 MeshCore-Tailscale-Companion_v1.19-tsc.0.5_HeltecV4_merged.bin
 ```
 
 > Particijska tablica nije ista kao kod standardnog MeshCore companiona ni MeshCore
