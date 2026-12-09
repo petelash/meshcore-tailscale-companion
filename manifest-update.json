@@ -1,13 +1,27 @@
 {
   "name": "MeshCore Tailscale Companion (update, keeps settings)",
   "version": "v1.19-tsc.0.6",
-  "new_install_prompt_erase": false,
+  "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
-        { "path": "firmware/boot_app0.bin", "offset": 57344 },
-        { "path": "firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.6_XiaoS3WIO_ota.bin", "offset": 65536 }
+        {
+          "path": "firmware/bootloader_XiaoS3WIO.bin",
+          "offset": 0
+        },
+        {
+          "path": "firmware/partitions_XiaoS3WIO.bin",
+          "offset": 32768
+        },
+        {
+          "path": "firmware/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.6_XiaoS3WIO_ota.bin",
+          "offset": 65536
+        }
       ]
     }
   ]
