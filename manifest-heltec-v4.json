@@ -1,12 +1,12 @@
 {
   "name": "MeshCore Tailscale Companion (Heltec V4)",
-  "version": "v1.19-tsc.0.7",
+  "version": "v1.19-tsc.0.8",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
-        { "path": "firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.7_HeltecV4_merged.bin", "offset": 0 }
+        { "path": "firmware/MeshCore-Tailscale-Companion_v1.19-tsc.0.8_HeltecV4_merged.bin", "offset": 0 }
       ]
     }
   ]

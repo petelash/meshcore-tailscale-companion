@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.19-tsc.0.8 (2026-12-10)
+- **Ispravak rušenja:** node se povremeno rušio i sam restartao dok je Tailscale slao promet, a nakon toga se često nije uspio ponovno spojiti na tailnet. Uzrok je pronađen i ispravljen.
+- **Pouzdanija veza s Tailscale koordinacijskim serverom:** veće poruke sa servera (popis uređaja, novi ključevi, nove adrese) više se ne gube. Zato node sada odmah sazna kad app promijeni ključ ili adresu.
+- Node sada primijeti kad mu veza sa serverom tiho prestane raditi ili je server zatvori, pa se sam ponovno spoji. Prije je mogao ostati "spojen" na mrtvu vezu.
+- **WiFi:** nakon pada i povratka WiFi-ja Tailscale se uvijek ponovno poveže na novu vezu. Ponovno spajanje na WiFi više se ne prekida svakih 10 sekundi, pa spori routeri stignu dovršiti spajanje.
+- **Samooporavak:** ako Tailscale ne radi 3 minute iako ima WiFi-ja, node ponovno pokrene Tailscale. Ako ne radi ni nakon 10 minuta, ili 20 minuta nema WiFi-ja, node se sam restarta. Ako se problem ponavlja, razmak između restarta se udvostručuje (najviše 60 min). Nema restarta za vrijeme nadogradnje, kad je netko spojen na WiFi točku za postavljanje ni kad WiFi još nije postavljen.
+
 ## v1.19-tsc.0.7 (2026-12-09)
 - **Ispravak veze preko Tailscalea:** kad mobitel (app) dobije novi Tailscale ključ, a zadrži istu Tailscale adresu (npr. nakon ponovne prijave u appu), node je zadržavao i stari ključ i odgovarao na njega. App se tada nije mogao spojiti (`context deadline exceeded`, u logu appa `Received packet with invalid mac1`) dok se node ne restarta. Node sada stari ključ odmah izbaci.
 - Web flasher: **Nadogradi (zadrži postavke)** više ne briše čip i uz program upisuje i bootloader i tablicu particija.
